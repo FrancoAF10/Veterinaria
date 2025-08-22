@@ -1,0 +1,53 @@
+<?= $header; ?>
+<div class="d-flex">
+  <?= $sidebar?>
+<div class="container">
+  <div class="my-2">
+    <h4>Animales registrados</h4>
+    <a href="<?= base_url("animales/crear");?>">Registrar</a>
+    </div>
+<div class="table-responsive">
+<table class="table table-sm">
+  <colgroup>
+<col width="10%">
+<col width="30%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="20%">
+<col width="10%">
+</colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Tipo</th>
+      <th>Color</th>
+      <th>Genero</th>
+      <th>Expediente</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <?php foreach ($animales as $animal): ?>
+    <tr class="align-middle">
+      <td><?=$animal['id']?></td>
+      <td><?=$animal['nombre']?></td>
+      <td><?=$animal['tipo']?></td>
+      <td><?=$animal['color']?></td>
+      <td><?=$animal['genero']?></td>
+      <td>
+        <?=$animal['expediente']?>
+      </td>
+      <td> 
+        <a href="" class="btn btn-sm btn-danger">Eliminar</a>
+        <a href="" class="btn btn-sm btn-info">Editar</a>
+      </td>
+    </tr>
+    <?php endforeach; ?>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+<?=$footer; ?>

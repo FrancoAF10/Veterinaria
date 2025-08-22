@@ -1,0 +1,13 @@
+.d-flex {
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  border-right: 1px solid #ddd;
+  min-height: 100vh;
+}
+
+.flex-grow-1 {
+  flex: 1;
+}
