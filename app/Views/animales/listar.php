@@ -38,10 +38,11 @@
       <td><?=$animal['genero']?></td>
       <td>
         <?=$animal['expediente']?>
+        <a href="<?= base_url('uploads/') . $animal['expediente']?>" target="_blank" class="btn btn-sm btn-primary" >VER PDF</a>
       </td>
-      <td> 
-        <a href="" class="btn btn-sm btn-danger">Eliminar</a>
-        <a href="" class="btn btn-sm btn-info">Editar</a>
+      <td class="text-center"> 
+        <a href="<?= base_url('animales/eliminar/').$animal['id']?>" class="btn btn-sm btn-danger">Eliminar</a>
+        <a href="<?= base_url('animales/editar/')  .$animal['id']?>" class="btn btn-sm btn-info">Editar</a>
       </td>
     </tr>
     <?php endforeach; ?>

@@ -8,7 +8,7 @@ CREATE TABLE ANIMALES (
     color         VARCHAR(40),
     genero ENUM('macho', 'hembra') NOT NULL,
     expediente    VARCHAR(200) NOT NULL
-);
+)ENGINE=INNODB;
 
 INSERT INTO ANIMALES( nombre,tipo,color,genero,expediente)VALUES
 							('Firulais','Perro','blanco','macho','expediente1.pdf');

@@ -24,12 +24,12 @@
       <label for="genero" class="form-label">Género</label>
       <select class="form-select" id="genero" name="genero" required>
         <option value="" disabled selected>Seleccione un género</option>
-        <option value="Macho">Macho</option>
-        <option value="Hembra">Hembra</option>
+        <option value="macho">Macho</option>
+        <option value="hembra">Hembra</option>
       </select>
     <div class="mb-3">
       <label for="expediente" class="form-label">Expediente</label>
-      <input type="file" class="form-control" id="expediente" name="expediente" required>
+      <input type="file" class="form-control" id="expediente" name="expediente" accept="application/pdf" required>
     </div>
     </div>
     <div class="card-footer text-end">
