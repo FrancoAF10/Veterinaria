@@ -12,7 +12,14 @@
     <div id="collapseOne" class="accordion-collapse collapse"aria-labelledby="headingOne" data-bs-parent="#accordionSidebar">
       <div class="accordion-body p-0">
         <ul class="list-group list-group-flush">
-          <li class="list-group-item"><a href="<?= base_url("");?>" class="d-block text-decoration-none">📋 Catalogo</a></li>
+          <li class="list-group-item"><a href="<?= base_url("animales");?>" class="d-block text-decoration-none">📋 listado</a></li>
+        </ul>
+      </div>
+    </div>
+    <div id="collapseOne" class="accordion-collapse collapse"aria-labelledby="headingOne" data-bs-parent="#accordionSidebar">
+      <div class="accordion-body p-0">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><a href="<?= base_url("animales/listarcatalogo");?>" class="d-block text-decoration-none">📋 Catalogo PDF</a></li>
         </ul>
       </div>
     </div>

@@ -6,7 +6,7 @@ CREATE TABLE ANIMALES (
     nombre        VARCHAR(40) NOT NULL,
     tipo          VARCHAR(40),
     color         VARCHAR(40),
-    genero ENUM('macho', 'hembra') NOT NULL,
+    genero        ENUM('macho', 'hembra') NOT NULL,
     expediente    VARCHAR(200) NOT NULL
 )ENGINE=INNODB;
 

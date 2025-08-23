@@ -7,6 +7,7 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', 'Home::index');
 $routes->get('/animales', 'AnimalesController::index');
+$routes->get('/animales/listarcatalogo', 'AnimalesController::listarcatalogo');
 
 $routes->get('/animales/crear', 'AnimalesController::crear');
 $routes->post('/animales/guardar', 'AnimalesController::guardar');

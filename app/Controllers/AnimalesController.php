@@ -24,7 +24,7 @@ class AnimalesController extends BaseController
         return view('animales/crear', $datos);
     }
     public function guardar(){
-        $animal=new animales();
+        $animal=new Animales();
         $nombre=$this->request->getVar('nombre');
         $tipo=$this->request->getVar('tipo');
         $color=$this->request->getVar('color');
@@ -44,7 +44,7 @@ class AnimalesController extends BaseController
     }
 
     public function editar($id=null){
-        $animal= new animales();
+        $animal= new Animales();
 
         $datos['header']=view('layouts/header');
         $datos['sidebar']=view('layouts/sidebar');
@@ -60,7 +60,7 @@ class AnimalesController extends BaseController
     }
 
     public function actualizar(){
-        $animal=new animales();
+        $animal=new Animales();
 
         $datos=[
             'nombre'=>$this->request->getVar('nombre'),
@@ -104,5 +104,14 @@ class AnimalesController extends BaseController
 
         $animal->where('id',$id)->delete($id);
         return $this->response->redirect(base_url('animales'));
+    }
+
+    public function listarcatalogo(){
+        $animal=new Animales();
+        $datos['animales']=$animal->findAll();
+        $datos['header']=view('layouts/header');
+        $datos['sidebar']=view('layouts/sidebar');
+        $datos['footer']=view('layouts/footer');
+        return view('animales/catalogo', $datos);
     }
 }
