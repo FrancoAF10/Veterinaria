@@ -35,7 +35,7 @@
     </div>
     <div class="mb-3">
       <label for="expediente" class="form-label">Expediente</label>
-      <input type="file" class="form-control" id="expediente" name="expediente" accept="application/pdf" required>
+      <input type="file" class="form-control" id="expediente" name="expediente" accept="application/pdf" >
     </div>
     </div>
     <div class="card-footer text-end">

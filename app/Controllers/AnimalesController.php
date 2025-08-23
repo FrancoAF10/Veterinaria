@@ -59,6 +59,42 @@ class AnimalesController extends BaseController
         }
     }
 
+    public function actualizar(){
+        $animal=new animales();
+
+        $datos=[
+            'nombre'=>$this->request->getVar('nombre'),
+            'tipo'=>$this->request->getVar('tipo'),
+            'color'=>$this->request->getVar('color'),
+            'genero'=>$this->request->getVar('genero')
+        ];
+            $id=$this->request->getVar('id');
+            $animal->update($id,$datos);
+
+            $validacion=$this->validate([
+                'expediente'=>[
+                    'uploaded[expediente]',
+                    'mime_in[expediente,application/pdf]',
+                    'max_size[expediente,1024]'
+                ]
+                ]);
+            if($validacion){
+                if($pdf=$this->request->getFile('expediente')){
+                    if($pdf->isValid()&& !$pdf->hasMoved()){
+                        $datosAnimal=$animal->find($id);
+                        $rutaAnterior='../public/uploads/' . $datosAnimal['expediente'];
+                        if(file_exists($rutaAnterior)){
+                            unlink($rutaAnterior);
+                        }
+                        $nuevoNombre=$pdf->getName();
+                        $pdf->move('../public/uploads/',$nuevoNombre);
+                        $animal->update($id,['expediente'=>$nuevoNombre]);
+                    }
+                }
+            }
+        return $this->response->redirect(base_url('animales'));
+    }
+
     public function eliminar($id=null){
         $animal=new Animales();
         $datoVeterinaria=$animal->where('id',$id)->first();
